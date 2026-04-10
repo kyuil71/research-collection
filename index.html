@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>리서치 분석 허브 (Research Analysis Hub)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .iframe-container {
+            height: calc(100vh - 350px);
+            min-height: 500px;
+            transition: all 0.3s ease;
+        }
+
+        .iframe-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            background: #fff;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- Header & Definition Section -->
+    <header class="bg-white border-b border-slate-200 pt-10 pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="bg-indigo-600 text-white p-2 rounded-lg">
+                    <i class="fas fa-chart-line text-xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold tracking-tight text-slate-900">Research Analysis Hub</h1>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                <div class="lg:col-span-2">
+                    <h2 class="text-xl font-semibold mb-3 text-indigo-600">리서치 분석(Research Analysis)이란?</h2>
+                    <p class="text-lg leading-relaxed text-slate-600 mb-4">
+                        리서치 분석은 시장, 사용자, 혹은 특정 현상에 대해 수집된 **데이터를 체계적으로 검토하고 해석하여 전략적 인사이트를 도출하는 과정**입니다. 
+                        단순한 정보 수집을 넘어 데이터 간의 상관관계를 파악하고, 숨겨진 패턴을 발견함으로써 미래의 의사결정을 지원하는 핵심적인 역할을 합니다.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="status-badge"><i class="fas fa-check-circle mr-1 text-green-500"></i> 사용자 니즈 파악</span>
+                        <span class="status-badge"><i class="fas fa-check-circle mr-1 text-green-500"></i> 트렌드 예측</span>
+                        <span class="status-badge"><i class="fas fa-check-circle mr-1 text-green-500"></i> 데이터 기반 의사결정</span>
+                        <span class="status-badge"><i class="fas fa-check-circle mr-1 text-green-500"></i> 제품 개선 루프</span>
+                    </div>
+                </div>
+                <div class="bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
+                    <h3 class="font-bold text-indigo-900 mb-2">분석 도구 가이드</h3>
+                    <ul class="text-sm text-indigo-800 space-y-2">
+                        <li><i class="fas fa-arrow-right mr-2 opacity-50"></i> <strong>왼쪽:</strong> 실제 사용자의 목소리를 수집합니다.</li>
+                        <li><i class="fas fa-arrow-right mr-2 opacity-50"></i> <strong>오른쪽:</strong> 최신 트렌드 인사이트를 분석합니다.</li>
+                        <li><i class="fas fa-arrow-right mr-2 opacity-50"></i> 두 화면 모두 실시간으로 조작이 가능합니다.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Analytics Section -->
+    <main class="max-w-[1600px] mx-auto p-6 md:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Left: User Voice Collector -->
+            <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between px-2">
+                    <div class="flex items-center gap-2">
+                        <span class="flex h-3 w-3 rounded-full bg-blue-500"></span>
+                        <h3 class="font-bold text-lg text-slate-800">User Voice Collector</h3>
+                    </div>
+                    <a href="https://kyuil71.github.io/user-voice-collector/" target="_blank" class="text-xs text-slate-400 hover:text-indigo-600 transition-colors">
+                        <i class="fas fa-external-link-alt mr-1"></i> 새 창에서 열기
+                    </a>
+                </div>
+                <div class="iframe-container">
+                    <div class="iframe-wrapper">
+                        <div class="loader text-slate-300">
+                            <i class="fas fa-circle-notch fa-spin fa-2x"></i>
+                        </div>
+                        <iframe 
+                            src="https://kyuil71.github.io/user-voice-collector/" 
+                            title="User Voice Collector"
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-500 px-2 italic">사용자의 피드백과 VOC(Voice of Customer)를 실시간으로 수집하고 분류하는 도구입니다.</p>
+            </div>
+
+            <!-- Right: Trend Insight Lab -->
+            <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between px-2">
+                    <div class="flex items-center gap-2">
+                        <span class="flex h-3 w-3 rounded-full bg-purple-500"></span>
+                        <h3 class="font-bold text-lg text-slate-800">Trend Insight Lab</h3>
+                    </div>
+                    <a href="https://kyuil71.github.io/Trend-Insight-Lab/" target="_blank" class="text-xs text-slate-400 hover:text-indigo-600 transition-colors">
+                        <i class="fas fa-external-link-alt mr-1"></i> 새 창에서 열기
+                    </a>
+                </div>
+                <div class="iframe-container">
+                    <div class="iframe-wrapper">
+                        <div class="loader text-slate-300">
+                            <i class="fas fa-circle-notch fa-spin fa-2x"></i>
+                        </div>
+                        <iframe 
+                            src="https://kyuil71.github.io/Trend-Insight-Lab/" 
+                            title="Trend Insight Lab"
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-500 px-2 italic">수집된 데이터를 바탕으로 현재의 트렌드와 미래의 인사이트를 시각화하는 도구입니다.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="mt-12 py-8 border-t border-slate-200 text-center text-slate-400 text-sm">
+        <p>&copy; 2024 Research Analysis Hub. All rights reserved.</p>
+        <p class="mt-1">데이터 기반의 통찰력을 통해 비즈니스의 가치를 높이세요.</p>
+    </footer>
+
+    <script>
+        // Optional: Handling iframe load events to hide loaders or handle errors
+        const iframes = document.querySelectorAll('iframe');
+        iframes.forEach(iframe => {
+            iframe.onload = () => {
+                const loader = iframe.previousElementSibling;
+                if (loader) loader.style.display = 'none';
+            };
+        });
+    </script>
+</body>
+</html>
